@@ -1,6 +1,6 @@
 ---
 name: 2d-character-synctoon-folklore-master-v8-3
-version: 8.3
+version: 8.4
 description: Production-Ready Master Edition 2D cutout character rigging & SyncToon animation pipeline locked to 30 fps, 100% Custom PNG Kit (PIL/OpenCV) rendering, Weighted-Gradient 4-Pass Directional Body Lighting (Z=95) with per-character point-light angles & cv2.erode Light Wrap, 1024x2048 Body + 1024x1024 Head coordinate grid with head_L/R face-offsets, 1.03x shake overscan, 3-frame Hindi lip-sync debounce, Colab RAM/BG caching, libraqm pre-flight check, and strict 3-round Coding Agent Quality Gate + DIFF_LOG + NEVER_REPEAT.md.
 ---
 
@@ -319,3 +319,38 @@ Before ANY full MP4 render, generate **`qa_rig_sheet.png` (`3x2` grid, `1920x108
 
 * **External `DIFF_LOG`:** Whenever the user supplies a visual `DIFF_LOG` (`D1, D2, D3...`), fix **100% of listed items** without breaking already-approved scenes.
 * **Permanent `NEVER_REPEAT.md`:** Immediately after every confirmed fix (from QC rounds or user `DIFF_LOG`), append a **1-line permanent rule** to `NEVER_REPEAT.md` (e.g., `- Always compute point-light angle_deg per character and use cv2.erode MORPH_ELLIPSE for Light Wrap.`) and read `NEVER_REPEAT.md` at the start of every future session.
+
+---
+
+## 7. Target Reference Style Spec (v8.4 — "Teesri Pukaar" reference, measured @720p, x1.5 for 1080p)
+
+Full measurements + [M]/[E] tags: `docs/Target_Reference_Style_Spec.md`. Compare any render against the reference with `scripts/measure_style.py` (see `docs/STYLE_UPGRADE_PROTOCOL.md`). Where this section and 2.x differ on a number, **this section wins**.
+
+* **Vignette (corner ÷ center luminance):** Night exterior `0.25` (75% darkening), warm dusk `0.43–0.60` (40–57%), sunset silhouette `0.13` (87%).
+* **Night exterior palette:** sky `#00010A -> #03283D`, field `#293D47`, moon core `#B2BCC1`, halo `#3F5666`, key light top-right (~330°).
+* **Warm school-wall palette:** wall p98 `#CC9060`, mid `#5B3B2F`, dado `#3D1913`, dark window `#010101`; skin lit `#A65431` / shadow `#82402C`.
+* **Silhouette scene:** sky `#29111F -> #9E614A -> #E5B483`, ground `#0C0100`, figures `#662915 -> #0C0100`, flat fill, no outline.
+* **Black level:** crushed (`#000000`–`#010101` allowed in windows/ground/silhouette ground only); no lifted-grey blacks.
+* **BG blur:** `14–18 px` (CU/MCU), `0–2 px` (WIDE); background signage stays readable but soft.
+* **Outline:** scene-tinted dark (night `#171723`, warm `#120000` after grade); `3 px` outer / `1.5 px` inner @1080p. Source PNG stays `#1E1714`.
+* **Shading:** base fill + ONE soft airbrush shadow step (`20–30%`); no hard cel shadows.
+* **Film grain:** `<= 1%` (reference measured ~0.3%). Overrides the `2–4%` in Z-stack 110–120.
+* **Dust specks:** `2–3 px`, warm `~#E8B070`, slow drift; light flicker allowed at ~20 Hz.
+* **Camera:** hard cuts only (no crossfade); Ken Burns push-in `+1.0 %/s` (`1.00 -> 1.06` over `5–6 s`).
+* **Static-hold rule (v8.4 change, decided from reference):** a character may hold `<= 8.0 s` ONLY while slow push-in + blink/breath + dust are active; with no micro-motion the old `<= 3.0 s` cap still applies. Average shot length target `~7.6 s`.
+* **Expression change:** tween `11 frames (~370 ms)`, never an instant pop. Pupil side-glances with head fixed.
+* **Tear FX:** single `3 px` pale streak `#D8D4E0` (`fx/tear_streak.png`) + moist eye highlight.
+* **Captions:** `y = 85.8%–92.9%`; fill `#FFFCF0`; keyword highlight `#FDD341`; narration upright bold, dialogue italic inside `" "`; instant in/out (no fade).
+* **Shot flow in the reference:** long 2-shot (~16 s) -> student CU (~2 s) -> Kaka CU with push-in (~14 s) -> hard cut to sunset silhouettes.
+
+### 7.1 Custom Character Lock (reference characters → this repo's kit)
+
+* Kit/paths/pivots/Z-stack: **unchanged**, per Sections 3–4. Do NOT use any flat `eyes_neutral.png`-style list.
+* `masterji` reference palette: shirt lit `#364F8F` / shade `#203564`, ruler sash `~#C9A56E`, round glasses (ring ~`43–45%` of head width), eyes at ~`53%` of head height, long neck (~`22%` of head height), head:body ~`1:6.5–1:7` (all [E] — verify with the real master image). Moonlit skin `#836D7A` is a graded colour, NOT a source `skin_hex`.
+* `kaka` reference palette: skin lit `#A65431` / shade `#82402C`, moustache `~#AA6649`->grey-white after grade, kurta `#3D221B`, white-grey cap, age freckles `2–3 px`.
+* Source `skin_hex` for every character stays flat-lit; the reference look comes from Section 2.3 grading, not from baked colour.
+* Identity marks (masterji): ruler sash, red pen in pocket, round glasses -> separate files in `accessories/` (`glasses.png`, `ruler_sash.png`).
+
+### 7.2 Style-upgrade loop
+
+After any render, run the numbers-only protocol in `docs/STYLE_UPGRADE_PROTOCOL.md` (measure -> top-2 gaps -> surgical fix -> new line in `NEVER_REPEAT.md` -> 6 stills to re-check).

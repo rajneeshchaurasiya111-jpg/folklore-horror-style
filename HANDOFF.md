@@ -23,6 +23,9 @@ Kirdaar-image guide (user ke liye): `docs/Master_Character_Generation_Rigging_Gu
 - [x] `SKILL.md` v8.3 + PDF guide V4 user ne banaye (≈5 ghante) — is repo mein hain.
 - [x] Prototype: `prototypes/family-night-scene/` — reference screenshot ka hand-coded SVG + Remotion version (sirf style demo;
       chehre/texture exact nahi, kyunki wo AI-art hai). Alag pipeline, final video isse nahi banegi.
+- [x] Reference videos (2 screen recordings) frame-by-frame padhe -> `docs/Target_Reference_Style_Spec.md` (12-section spec + SKILL Block A/B). SKILL.md mein abhi merge NAHI kiya (user ki permission baaki).
+- [x] SKILL.md v8.4: Section 7 (reference style numbers + custom character lock) merge hua; static-hold `<=8 s` (micro-motion ke saath), grain `<=1%` default faisle liye gaye — user badal sakta hai.
+- [x] `scripts/measure_style.py` (11 metrics, top-2 gap) + `docs/STYLE_UPGRADE_PROTOCOL.md` (3 rounds + final critic).
 - [ ] Kirdaar ki master reference image + 4 chroma-green sheets (user AI tool se banayega)
 - [ ] Sheets se PNG parts kaatna + canvas grid par rakhna (`scripts/ingest_sheet.py`, `scripts/place_on_grid.py` — abhi likhe nahi)
 - [ ] Background images (blurred sets) generate karna
@@ -42,7 +45,10 @@ Kirdaar-image guide (user ke liye): `docs/Master_Character_Generation_Rigging_Gu
 - Voiceover: MiniMax / ElevenLabs? timestamps (CSV) ka format?
 
 ## 6. Next (user batayega)
-_User abhi batayega. Agent: pehle `CLAUDE.md` wala order padho, summary do, phir pucho._
+1. GitHub push pending: session ko push access nahi (user ko GitHub account link karna hoga). Local commit/files ready.
+2. Audio side (BGM + SFX style) abhi measure nahi hua — reference audio extract karke spec banana.
+3. Kirdaar master image / sheets (user AI tool se), phir `scripts/` pipeline code.
+_Agent: pehle `CLAUDE.md` wala order padho, summary do, phir pucho._
 
 ## 7. Repo map
 ```
