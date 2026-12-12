@@ -1,0 +1,23 @@
+{
+  "name": "family-night-scene",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts Scene out/scene.png --frame=0",
+    "video": "remotion render src/index.ts Scene out/scene.mp4",
+    "preview": "tsx scripts/preview.tsx"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
