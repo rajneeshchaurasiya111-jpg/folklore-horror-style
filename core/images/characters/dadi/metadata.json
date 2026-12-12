@@ -1,0 +1,75 @@
+{
+  "character_id": "dadi",
+  "png_density": 2,
+  "canvas": {
+    "body_wh": [
+      1024,
+      2048
+    ],
+    "head_wh": [
+      1024,
+      1024
+    ],
+    "head_attach_xy": [
+      512,
+      560
+    ],
+    "head_pivot_xy": [
+      512,
+      920
+    ],
+    "head_scale": 1.0
+  },
+  "height_scale": 0.8,
+  "head_to_body_ratio": 0.26,
+  "outline_hex": "#1E1714",
+  "outline_px": 3.0,
+  "skin_hex": "#C28E66",
+  "cloth_hex": "#E3DFD9",
+  "sclera_hex": "#EAE4DE",
+  "face": {
+    "eye_x": [
+      450,
+      574
+    ],
+    "eye_y": 650,
+    "mouth_y": 812,
+    "chin_body_y": 540
+  },
+  "pivots": {
+    "shoulder_L": [
+      352,
+      690
+    ],
+    "shoulder_R": [
+      672,
+      690
+    ],
+    "elbow_L": [
+      322,
+      985
+    ],
+    "elbow_R": [
+      702,
+      985
+    ],
+    "wrist_L": [
+      304,
+      1262
+    ],
+    "wrist_R": [
+      720,
+      1262
+    ]
+  },
+  "clamps": {
+    "head_tilt_deg": [
+      -7,
+      7
+    ],
+    "pupil_offset_px_normal": 6,
+    "pupil_offset_px_glance": 8,
+    "fear_pupil_scale": 0.65
+  },
+  "placeholder": true
+}
