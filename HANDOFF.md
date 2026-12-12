@@ -46,7 +46,7 @@ Kirdaar-image guide (user ke liye): `docs/Master_Character_Generation_Rigging_Gu
 
 ## 6. Next (user batayega)
 1. GitHub push ho gaya (commit 37475fb). Ab har badlav push hoga.
-2. Character parts: user AI tool se Master image + Sheet A/B banayega (prompts Claude likhega), phir `scripts/ingest_sheet.py`. Style abhi RENDER nahi hua — sirf measure + rules.
+2. USER: `docs/prompts/masterji_prompts.md` se Master + Sheet A/B banaye aur chat mein bheje -> Claude `scripts/ingest_sheet.py` real sheet par likhe/test kare. SVG kit abhi nahi (user ne mana kiya). Style abhi RENDER nahi hua — sirf measure + rules.
 3. Audio side (BGM + SFX style) abhi measure nahi hua — reference audio extract karke spec banana.
 4. `scripts/` pipeline code (SyncToon/engine.py repo mein nahi hai).
 _Agent: pehle `CLAUDE.md` wala order padho, summary do, phir pucho._
@@ -64,7 +64,9 @@ _Agent: pehle `CLAUDE.md` wala order padho, summary do, phir pucho._
 - [ ] Reference audio extract: loudness (LUFS), BGM drone, silence gaps pehle reveal, SFX list + timing
 - [ ] `audio_kit.py` (repo mein nahi), ducking, stings
 **C. Characters**
-- [ ] Masterji + Kaka: Master image, 5 hex, Sheet A/B (prompts Claude likhega)
+- [x] Masterji prompts tayyar: `docs/prompts/masterji_prompts.md` (Master + Sheet A face + Sheet B body, target hex). User ko AI tool se images banani hain.
+- [ ] Masterji: Master image + Sheet A/B generate (USER) -> phir ingest scripts
+- [ ] Kaka: prompts (Masterji ke baad)
 - [ ] `scripts/ingest_sheet.py`, `scripts/place_on_grid.py`, `metadata.json`
 - [ ] User ki request: SVG/HTML se character parts AUTHOR karna (export -> PNG parts). **Confirm chahiye**: SKILL "Hard Engine Override" render-time par parametric rigs mana karta hai; SVG->PNG export us rule se takraata nahi, par SKILL.md abhi badla nahi gaya.
 **D. Pipeline (script -> video)**
