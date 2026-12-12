@@ -282,10 +282,10 @@ def brow_side(s, kind):
     iy, oy = {'neutral': (588, 594), 'scared': (556, 570)}[kind]
     return f'<path d="M668,{iy-8} Q640,{min(iy,oy)-16} 596,{oy-2} Q640,{min(iy,oy)-6} 668,{iy+8} Z" fill="{s["hair"]}"/>'
 def mouth_side(s, kind):
-    back = E(672, 790, 44, 32, s['skin'], stroke=None)
-    if kind == 'mouth_open': m = P('M650,784 Q678,776 696,790 Q682,822 654,810 Z', fill='#3A1512', sw=2.4)
-    elif kind == 'mouth_half': m = P('M652,790 Q676,784 692,794 Q678,806 654,800 Z', fill='#3A1512', sw=2.4)
-    else: m = E(676, 796, 12, 18, '#3A1512', sw=2.4)
+    back = E(660, 792, 26, 24, s['skin'], stroke=None)
+    if kind == 'mouth_open': m = P('M648,786 Q668,780 682,790 Q674,814 652,806 Z', fill='#3A1512', sw=2.2)
+    elif kind == 'mouth_half': m = P('M650,792 Q668,788 682,794 Q672,804 652,800 Z', fill='#3A1512', sw=2.2)
+    else: m = E(668, 796, 9, 12, '#3A1512', sw=2.2)
     return back + m
 
 def back_full(s):
@@ -300,6 +300,9 @@ def back_full(s):
     o += E(340, 360, 22, 40, sk) + E(684, 360, 22, 40, sk)
     o += P('M512,24 C640,24 690,120 686,250 C682,370 640,520 512,534 C384,520 342,370 338,250 C334,120 384,24 512,24 Z', fill=hair)
     o += P('M430,470 Q512,548 594,470', sw=1.6, stroke='#463a33', extra='opacity="0.8"')
+    for k in range(7):
+        x = 380 + k * 44
+        o += P(f'M{x},{90+abs(k-3)*18} Q{x+10},{250} {x-4+ (k-3)*4},{420-abs(k-3)*14}', sw=1.4, stroke='#3a2f29', extra='opacity="0.75"')
     return o
 
 # --------------------------------------------------------------------------- main
@@ -329,10 +332,10 @@ def build(name):
         B(back_full(s), 'back/back_full.png')
     meta = {
         'character_id': name, 'png_density': SS,
-        'canvas': {'body_wh': [1024, 2048], 'head_wh': [1024, 1024], 'head_attach_xy': [512, 560], 'head_pivot_xy': [512, 920], 'head_scale': 1.0},
+        'canvas': {'body_wh': [1024, 2048], 'head_wh': [1024, 1024], 'head_attach_xy': [512, 610], 'head_pivot_xy': [512, 920], 'head_scale': 1.0},
         'height_scale': s['height_scale'], 'head_to_body_ratio': 0.26, 'outline_hex': OUT, 'outline_px': 3.0,
         'skin_hex': s['skin'], 'cloth_hex': s['cloth'], 'sclera_hex': '#EAE4DE',
-        'face': {'eye_x': list(EX), 'eye_y': EYE_Y, 'mouth_y': MOUTH_Y, 'chin_body_y': 560 - 20},
+        'face': {'eye_x': list(EX), 'eye_y': EYE_Y, 'mouth_y': MOUTH_Y, 'chin_body_y': 590},
         'pivots': {'shoulder_L': list(SHOULDER[0]), 'shoulder_R': list(SHOULDER[1]), 'elbow_L': list(ELBOW[0]), 'elbow_R': list(ELBOW[1]),
                    'wrist_L': list(WRIST[0]), 'wrist_R': list(WRIST[1])},
         'clamps': {'head_tilt_deg': [-7, 7], 'pupil_offset_px_normal': 6, 'pupil_offset_px_glance': 8, 'fear_pupil_scale': 0.65},

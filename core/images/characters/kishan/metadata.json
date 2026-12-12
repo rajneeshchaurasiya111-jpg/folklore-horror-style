@@ -12,7 +12,7 @@
     ],
     "head_attach_xy": [
       512,
-      560
+      610
     ],
     "head_pivot_xy": [
       512,
@@ -34,7 +34,7 @@
     ],
     "eye_y": 650,
     "mouth_y": 812,
-    "chin_body_y": 540
+    "chin_body_y": 590
   },
   "pivots": {
     "shoulder_L": [

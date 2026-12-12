@@ -6,3 +6,5 @@ out/*
 __pycache__/
 .DS_Store
 # bade audio/video repo mein nahi; chhoti PNG chalegi (bahut badi ho to Git LFS)
+*.wav
+build/mix.wav

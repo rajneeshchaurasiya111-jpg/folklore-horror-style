@@ -354,3 +354,73 @@ Full measurements + [M]/[E] tags: `docs/Target_Reference_Style_Spec.md`. Compare
 ### 7.2 Style-upgrade loop
 
 After any render, run the numbers-only protocol in `docs/STYLE_UPGRADE_PROTOCOL.md` (measure -> top-2 gaps -> surgical fix -> new line in `NEVER_REPEAT.md` -> 6 stills to re-check).
+
+
+---
+
+## 7. Cinematic Shot Grammar, Camera Views, Cut Timing & 14-Parallel Render (V8.4 ADDITION)
+
+> Reference-video analysis se aur "Teen Dastak" demo render se nikla. Demo code: `scripts/demo_teen_dastak.py`, shot list: `shots/teen_dastak_shotlist.md`.
+
+### 7.1 Framing by HEAD-HEIGHT FRACTION (replaces the ambiguous `scale` numbers in 5.2)
+Head = 520 logical px on the `1024x2048` grid (chin at `y = 590`, hair top ~`y = 70`). Scale `s = head_frac * 1080 / 520 * (height_scale / 0.9)`.
+
+| Preset | Head height / frame | Chin y | What is visible | Typical use |
+| :--- | :--- | :--- | :--- | :--- |
+| `WIDE` | full body = `55%` | feet `y = 80%` | whole body + set | establish `1.5-2.2 s` only; `Z=40` shadow ON |
+| `MCU` | `34%` | `60%` | waist-up | default talking shot, 2-shots, OTS |
+| `CU` | `50%` | `74%` | chest-up | rule lines, emphasis, side-profile peeks |
+| `ECU` | `76%` | `90%` | forehead-chin | fear / reveal / last line |
+
+* Escalate by **one preset per emotional beat** (`WIDE -> MCU -> CU -> ECU`); never jump `WIDE -> ECU`. Never repeat the same `(preset, x, view)` in 2 consecutive cuts.
+* Captions at `y = 88%` may overlap chest/chin in `CU/ECU` (allowed); mouth must stay `<= 78%` except `ECU`.
+
+### 7.2 WHEN to use FRONT / SIDE / BACK view (character views)
+| View | Use when | Duration | Notes |
+| :--- | :--- | :--- | :--- |
+| **Front** (`head_M`) | default: speaking to camera/viewer, emotion, reveals | any | lip-sync + blink + brows live here |
+| **Side** (`side/`, facing the target) | the character **looks at / moves toward / peeks at / listens to a thing** (door, window, other person): verbs like *jhanka, dekha, bhaaga, chala, suna* | `1.5-2.5 s`, then cut to the target (POV insert) or a reaction | place the character on the side OPPOSITE the target, face the target (flip if needed), leave `look-room` in front of the nose; cool/key light comes FROM the target side |
+| **Back** (`back_full.png`) | **foreground listener in an over-the-shoulder (OTS) 2-shot**; also a character walking away / leaving | `<= 3 s` per shot | static, breathing only; always blurred in OTS (see 7.3) |
+
+* Never use side view for a character who is talking to someone in front of him (use OTS front + back instead).
+* Walk-away / enter shots use side view; a turn from side to front is a CUT on movement, not an in-frame rotation.
+
+### 7.3 Dialogue / OTS rule (the second character shows his BACK, slightly blurred)
+When character **A speaks to B** in the same scene:
+1. **A (speaker)**: FRONT view, sharp, `x = 62-66%` (or `34-38%` if mirrored), preset `MCU`, lip-sync ON.
+2. **B (listener)**: BACK view in the **foreground**, scale `1.15x` of A, `x = 13-17%` (or `83-87%` mirrored, `flip = true`), Gaussian blur **`6-8 px`**, brightness **`0.75-0.80`**, rendered on its OWN lit canvas FIRST (lighting), blur AFTER lighting; `z` above A.
+3. **BG** blur `4-6 px` (two-shot) or `14-18 px` (single).
+4. **Reverse**: the next 2-shot is MIRRORED (A moves to the left, B's back to the right) to create shot/reverse-shot; cut to a CU of A between them.
+5. Hold OTS `<= 2.8 s`; breathing / blink / `+-2 deg` tilt keep it alive.
+
+### 7.4 Cut timing rules (per script line)
+* Average shot length `2.0-3.0 s`; **never** hold the same frame/shot `> 3.0 s` (cut, or push-in + gesture).
+* **Anticipation cut:** cut `0.30-0.45 s BEFORE` the first word of a new sentence (see `silencedetect` gaps), except on sound hits where the cut lands ON the hit.
+* **Emphasis punch-in:** on the warning/key phrase cut from `CU -> ECU` (e.g. *"kabhi mat kholna"*) and push-in `1.03 -> 1.10`.
+* **Physical-action word -> insert shot** (prop/POV): *dastak* -> door close-up with SFX hits ON the syllables; *jhanka* -> side peek (`1.7 s`) then POV through the crack (`1.9 s`).
+* **Scene change:** `WIDE 1.5-2.2 s` establish, then `MCU`.
+* **Reveal line (last line):** `ECU`, pupil shrink, sweat drop, BGM mute `0.4-0.7 s` BEFORE the final hit, `1-frame` flash `#E8E2D8 @ 35 %` + `+-7 px / 15 Hz` shake on the hit, then hold `0.3 s` and fade to black `0.7 s`.
+* Typical 24 s short = `11-12` cuts: `OTS, CU, OTS(mirror), ECU, WIDE, INSERT, MCU, SIDE, POV, SIDE, ECU, black`.
+
+### 7.5 Animation recipes (30 fps)
+| Situation | Recipe |
+| :--- | :--- |
+| Speaking | viseme from audio (`min_viseme_hold = 3 f`); head nod `+0.9 deg` on energy; idle tilt `+-1.2 deg`, breathing `1.000 -> 1.012` / `3.2 s` |
+| Listening | breathing + blink (`1h-3c-1h`, every `3.2-4.8 s`) + slow gaze shift; no mouth |
+| Warning gesture (finger) | arm up `0.6 s` easeInOut (`upper -22 deg`, `fore +160 deg`, `hand_point`), hold, lower `0.6 s` |
+| Fear ramp | brows `scared` / `worried`, eyelid `wide_shock`, pupil scale `1.0 -> 0.65` over `0.7 s`, `sweat_drop`, fists to chest (`fore -+128 deg`) |
+| Knock hit | camera/BG shake `15 Hz`, amp `7 px`, decay `0.22 s`; flash only on the LAST / scariest hit |
+| POV through crack | black frame + soft slit (`~80 px`), yard image drifts `1.12x` behind it (parallax), push-in `1.03 -> 1.10`, vignette `62 %` |
+| Camera | ALWAYS `>= 1.03x` overscan; push-in ease-out `1.03 -> 1.09` (`1.13` on the final ECU) |
+
+### 7.6 Captions (Z=130)
+Devanagari `NotoSansDevanagari-Bold` (`assets/fonts/`), size `66`, **italic shear `0.20`**, white `#F5F2EB`, stroke `6 px #0C0A0A`, centre `y = 88 %`. ONE keyword per chunk in yellow **`#F5C542`** (the scariest noun/verb). Chunk = one breath group (between `silencedetect` gaps); fade `0.12 s`, visible from `-0.05 s` to `+0.15 s` around the audio chunk.
+
+### 7.7 14-Parallel GitHub render
+* The renderer is **stateless per frame** (all randomness seeded by frame index) so any frame range can be rendered alone: `python3 scripts/demo_teen_dastak.py --start A --end B --out part.mp4`.
+* `.github/workflows/render-parallel.yml`: `14` matrix shards (`ceil(N / 14)` frames each, N = `round(duration * 30)`), each uploads `part_XX.mp4` (x264 `crf 16`, `-g 30`); a `merge` job concatenates (`-c copy`), muxes `build/mix.wav` (loudnorm `-14 LUFS`, AAC `192k`) and uploads `final.mp4`.
+* Runners need: `ffmpeg`, `libraqm0`, `libfribidi0`, `pip install numpy opencv-python-headless pillow`. Characters/backgrounds are committed PNGs; no network at render time.
+* Local fallback: `--all --procs 2`.
+
+### 7.8 Placeholder-kit exception
+`scripts/charkit.py` + `scripts/make_backgrounds.py` may draw **placeholder** parts/sets (same file names + grid, `metadata.json -> placeholder: true`) ONLY to test camera/cut/lip-sync/lighting. Final videos use AI-generated PNG parts (section 3). Swap = copy PNGs over the same paths; set `png_density` in `metadata.json` (placeholder = `2`, AI sheets at the 1024 grid = `1`).

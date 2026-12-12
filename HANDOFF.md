@@ -1,6 +1,6 @@
 # HANDOFF.md — project ki current sthiti (har session ke end mein update karo)
 
-_Last updated: 2026-12-12_
+_Last updated: 2026-12-12 (demo "Teen Dastak" render ho chuka)_
 
 ## 1. Project kya hai
 Hindi folklore / horror 2D animated shorts (YouTube style). Kirdaar **AI image tool se bane transparent PNG parts** hain,
@@ -20,17 +20,27 @@ Kirdaar-image guide (user ke liye): `docs/Master_Character_Generation_Rigging_Gu
   prompts mein "subtle skin texture, wrinkles" jodo, par directional light/shadow source PNG mein bake mat karo.
 
 ## 3. Ab tak kya hua
-- [x] `SKILL.md` v8.3 + PDF guide V4 user ne banaye (≈5 ghante) — is repo mein hain.
-- [x] Prototype: `prototypes/family-night-scene/` — reference screenshot ka hand-coded SVG + Remotion version (sirf style demo;
-      chehre/texture exact nahi, kyunki wo AI-art hai). Alag pipeline, final video isse nahi banegi.
-- [x] Reference videos (2 screen recordings) frame-by-frame padhe -> `docs/Target_Reference_Style_Spec.md` (12-section spec + SKILL Block A/B). SKILL.md mein abhi merge NAHI kiya (user ki permission baaki).
-- [x] SKILL.md v8.4: Section 7 (reference style numbers + custom character lock) merge hua; static-hold `<=8 s` (micro-motion ke saath), grain `<=1%` default faisle liye gaye — user badal sakta hai.
-- [x] `scripts/measure_style.py` (11 metrics, top-2 gap) + `docs/STYLE_UPGRADE_PROTOCOL.md` (3 rounds + final critic).
-- [ ] Kirdaar ki master reference image + 4 chroma-green sheets (user AI tool se banayega)
-- [ ] Sheets se PNG parts kaatna + canvas grid par rakhna (`scripts/ingest_sheet.py`, `scripts/place_on_grid.py` — abhi likhe nahi)
-- [ ] Background images (blurred sets) generate karna
-- [ ] SyncToon / `engine.py` / `audio_kit.py` code repo mein dalna (abhi user ke paas hai, yahan nahi)
-- [ ] Pehla chhota test scene -> `qa_rig_sheet.png` -> render
+- [x] `SKILL.md` v8.3 + PDF guide V4 (user ne banaye). **v8.4 = Section 7 jodi gayi** (front/side/back kab, OTS blurred back-view, cut timing, animation recipes, captions, 14-parallel render).
+- [x] **Demo "Teen Dastak" (24.4 s)** ban gaya: placeholder kirdaar (kishan = narrator, dadi) + 4 placeholder backgrounds + asli voiceover + lip-sync + 4-pass lighting + captions + synth SFX/BGM mix.
+      Output: `out/teen_dastak_demo.mp4` (git-ignored; chat mein bheja gaya). Shot list: `shots/teen_dastak_shotlist.md`.
+- [x] Renderer: `scripts/synctoon_lite.py` (rig + lighting), `scripts/demo_teen_dastak.py` (shots/captions/camera/post), `scripts/audioprep.py` (lip-sync), `scripts/mix_audio.py`.
+- [x] Placeholder art: `scripts/charkit.py`, `scripts/make_backgrounds.py` -> `core/images/...` (skill ke naam + grid par; `png_density: 2`).
+- [x] `.github/workflows/render-parallel.yml` — 14 shards + merge + mux (**abhi Actions par chalaya nahi / untested**).
+- [x] Purana prototype: `prototypes/family-night-scene/` (Remotion SVG, sirf style demo).
+- [ ] Asli kirdaar: AI image tool se master + 4 chroma-green sheets (prompts repo mein `docs/` / alag commit mein).
+- [ ] `ingest_sheet.py` + `place_on_grid.py` (sheet -> parts -> canvas) — abhi likhe nahi.
+- [ ] Reference video vs demo ka detailed difference analysis (user ne kaha baad mein).
+- [ ] Demo ki kamiyan: kirdaar cartoon/placeholder hain (reference painterly AI-art hai), lip-sync energy-based hai (ElevenLabs timestamps nahi), `head_L/R` nahi, legs static.
+
+## Demo chalana
+```
+python3 scripts/charkit.py && python3 scripts/make_backgrounds.py        # placeholder art (zaroorat par)
+python3 scripts/audioprep.py audio/voice_teen_dastak.mp3 build/lipsync.json
+python3 scripts/mix_audio.py audio/voice_teen_dastak.mp3 build/mix.wav 24.4
+python3 scripts/demo_teen_dastak.py --stills 40,300,462                  # sirf stills
+python3 scripts/demo_teen_dastak.py --all --procs 2 --out out/video_silent.mp4   # ~2 min (2 CPU)
+```
+Deps: python3, numpy, opencv-python-headless, pillow(+raqm), ffmpeg, rsvg-convert (sirf art generate ke liye).
 
 ## 4. Faisle jo ho chuke (dobara mat poochho)
 - Kirdaar 100% custom PNG kit; parametric/vector rigs se kirdaar draw nahi karna.
