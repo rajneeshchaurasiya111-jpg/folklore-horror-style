@@ -45,9 +45,10 @@ Kirdaar-image guide (user ke liye): `docs/Master_Character_Generation_Rigging_Gu
 - Voiceover: MiniMax / ElevenLabs? timestamps (CSV) ka format?
 
 ## 6. Next (user batayega)
-1. GitHub push pending: session ko push access nahi (user ko GitHub account link karna hoga). Local commit/files ready.
-2. Audio side (BGM + SFX style) abhi measure nahi hua — reference audio extract karke spec banana.
-3. Kirdaar master image / sheets (user AI tool se), phir `scripts/` pipeline code.
+1. GitHub push ho gaya (commit 37475fb). Ab har badlav push hoga.
+2. Character parts: user AI tool se Master image + Sheet A/B banayega (prompts Claude likhega), phir `scripts/ingest_sheet.py`. Style abhi RENDER nahi hua — sirf measure + rules.
+3. Audio side (BGM + SFX style) abhi measure nahi hua — reference audio extract karke spec banana.
+4. `scripts/` pipeline code (SyncToon/engine.py repo mein nahi hai).
 _Agent: pehle `CLAUDE.md` wala order padho, summary do, phir pucho._
 
 ## 7. Repo map
