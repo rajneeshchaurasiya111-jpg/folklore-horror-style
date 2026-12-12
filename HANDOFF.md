@@ -51,6 +51,28 @@ Kirdaar-image guide (user ke liye): `docs/Master_Character_Generation_Rigging_Gu
 4. `scripts/` pipeline code (SyncToon/engine.py repo mein nahi hai).
 _Agent: pehle `CLAUDE.md` wala order padho, summary do, phir pucho._
 
+## 8. Master checklist — kya baaki hai (2026-12-12)
+**A. Visual style (reference copy)**
+- [x] Reference naapa: palette, vignette, grain, camera, captions, shot flow (`docs/Target_Reference_Style_Spec.md`, SKILL §7)
+- [ ] [E] values confirm (eyedropper): outline px, glow/bloom radius, kirdaar proportions, night-room (lantern) scene numbers
+- [ ] Face-shading depth, tear/sweat fx, expression sprites ke numbers
+- [ ] 2nd reference: Gemini report (Dadi/Nikhil, 11:50, 148 shots) Sections 4–8 poori mangwa ke spec mein jodna
+- [ ] Style CODE: grade/vignette/grain/DoF blur, dust, light beam, captions renderer (libraqm, italic quotes, `#FDD341` highlight)
+- [ ] Pehla test scene RENDER -> `measure_style.py` vs reference -> Round 1/2/3 (`docs/STYLE_UPGRADE_PROTOCOL.md`)
+- [ ] Hard gates G1–G4 ka code
+**B. Audio (BGM + SFX style) — abhi 0% measure hua**
+- [ ] Reference audio extract: loudness (LUFS), BGM drone, silence gaps pehle reveal, SFX list + timing
+- [ ] `audio_kit.py` (repo mein nahi), ducking, stings
+**C. Characters**
+- [ ] Masterji + Kaka: Master image, 5 hex, Sheet A/B (prompts Claude likhega)
+- [ ] `scripts/ingest_sheet.py`, `scripts/place_on_grid.py`, `metadata.json`
+- [ ] User ki request: SVG/HTML se character parts AUTHOR karna (export -> PNG parts). **Confirm chahiye**: SKILL "Hard Engine Override" render-time par parametric rigs mana karta hai; SVG->PNG export us rule se takraata nahi, par SKILL.md abhi badla nahi gaya.
+**D. Pipeline (script -> video)**
+- [ ] SyncToon / `engine.py` code repo mein dalna (user ke paas hai)
+- [ ] Script input format + shot planner + timeline CSV (voiceover tool: MiniMax/ElevenLabs? decide)
+- [ ] Lip-sync, blink, 3-frame debounce code; `qa_rig_sheet.png`
+- [ ] GitHub Actions: `render-stills.yml` (2-min contact sheet), `render-parallel.yml` (full 1080p)
+
 ## 7. Repo map
 ```
 CLAUDE.md          agent ke liye padhne ka order + rules

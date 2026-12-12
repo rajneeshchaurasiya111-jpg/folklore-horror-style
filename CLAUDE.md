@@ -14,3 +14,4 @@ Rules:
 - Kaam ke end mein `HANDOFF.md` ka "Status" aur "Next" update karo, aur har fix ke baad `NEVER_REPEAT.md` mein 1 line jodo.
 - Bade renders / mp4 / audio repo mein commit mat karo (`.gitignore`). Bhaari render GitHub Actions / Colab par.
 - User free plan par hai: limit jaldi lagti hai. Chhote steps lo, bade tool-runs aur bade files chat mein mat kholo, scripts likho jo kaam kare.
+- **Har kaam ke baad (user ka standing order, free plan):** badlav `git commit` + `git push` karo, aur `HANDOFF.md` mein status/Next update karo — taaki naya chat yahin se resume ho. `HANDOFF.md` hi chat-memory file hai.
