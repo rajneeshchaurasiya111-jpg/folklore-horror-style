@@ -46,3 +46,8 @@ Earlier numbers came from a 26 s sample; full video changes them (scripts/analyz
 - D3 push-in: WRONG earlier. Ref median 1.9 %/s; demo v2 1.93 %/s → matches.
 - D5 caption: ref width median 0.22 (p90 0.29), y 0.854-0.922. Demo v2: chunks width median 0.15 (p90 0.19), y 0.844-0.905 → narrow OK; top slightly high. Italic vs upright still open; ref chunks stay ~4 s, ours follow voice (0.8 s) — open.
 - D6 audio: ref -14.5 LUFS, TP -2.4, bands 13.5/52.9/19.4/14.2. Demo v2 mastered -14.3 LUFS, TP -1.9, bands 30.5/47.8/16.9/4.9 (v1 65/24/8.5/1.8). Sub-100 still high, >2k thin → OPEN (better SFX/air).
+
+## v3 (2026-12-13) vs NEW reference raat_ko_jhaadu_part3 (1196 s)
+- Ref cuts avg 3.57 s / median 2.92; push-in median 3.0 %/s; palette/vignette (0.43) in skills/STYLE_JHAADU.md. Demo v3: avg 2.44 s (still FAIL vs gate 2.6), vignette 0.30, luma 61.6, sat 125 → in range.
+- Fixed vs v2: backgrounds now 15+ props + plaster texture (bg_detail.py); faces v2 (blush, jhumka, nath, lash line, glossy iris).
+- OPEN: back-view OTS blob; body style (outline vs outline-less); rule banner caption; rangoli/kitchen sets; ingest of real AI parts.

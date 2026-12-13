@@ -14,3 +14,4 @@
 - Painterly AI backgrounds mat lagao jo 2D cutout characters se clash karein: reference style ke 2.5D vector/layered rendered architectural sets (plaster cracks, tiled floor, doors, hanging props) use karo.
 - Script mein jo physical action bola jaaye use screen par literally animate karo (walking with tray, sitting on bench, bag kholkar ticket nikalna, haath mein parchi dabana, gilas ka zameen par girkar tootna, parchi palatkar agle cut mein reveal).
 - Sirf flat eye-level static camera mat rakho: POV jali/window peek, low-angle floor shots, top-down macro inserts, 2–4° Dutch tilt, aur 1.00->1.06 Ken Burns push-in mix karo.
+- SKILL §7 numbers (7.6 s shots) came from a 26 s sample: use full-video numbers (avg 3.2-3.6 s, push-in 1.9-3 %/s). Backgrounds go through scripts/bg_detail.py, not the old flat make_backgrounds drawings.

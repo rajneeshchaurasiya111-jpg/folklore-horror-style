@@ -112,3 +112,6 @@ Full ref analysed (analyze_full.py). demo_teen_dastak.py v2: 9 shots, push-in ~1
 
 ## Update 2026-12-13 (4) — reference video added
 Added reference video `references/raat_ko_jhaadu_part3.mp4` (58.5 MB, 720p — "Raat Ko Jhaadu Mat Lagana Part 3") with `!references/*.mp4` exception in `.gitignore`. Next: same open items as Update (3) above.
+
+## Update 2026-12-13 (4) — v3 + new reference
+User added references/raat_ko_jhaadu_part3.mp4 (the level they want). Skills: skills/STYLE_JHAADU.md. User's SKILL.md has V8.5 section 8 (synced). Conflict note: SKILL.md §7 'avg shot ~7.6 s, no hard cel shadows, grain<=1%' came from a 26 s sample; full-video numbers (3.15 s / 3.57 s avg) win. v3 demo: out/teen_dastak_demo_v3.mp4 (not committed). Next: fix back-view blob, top rule-banner caption, more sets (rangoli, kitchen), decide outline vs outline-less bodies; ask user which.
