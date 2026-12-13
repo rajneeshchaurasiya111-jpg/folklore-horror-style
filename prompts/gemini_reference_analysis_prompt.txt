@@ -1,0 +1,87 @@
+Act as a Senior Technical Animation Director & Visual Reverse-Engineer.
+Analyze the attached reference video (frame-by-frame) AND any attached Custom Character image/sheet (if provided), and extract a complete, code-ready VISUAL, ANIMATION & CUSTOM CHARACTER STYLE SPEC.
+
+STRICT RULES:
+- NO vague adjectives (like "nice lighting", "smooth motion", or "good detail").
+- Give EXACT measurable values everywhere: Hex codes (#RRGGBB), pixel thickness (px), blur radius (px), opacity (%), scale %, FPS, duration (seconds/frames), and easing curves.
+- Output must be directly usable to recreate this exact look in code (2.5D Canvas/SVG/Three.js/Remotion) using a Hybrid PNG-Asset + Code-Animation pipeline.
+
+Break down the analysis into these 12 exact sections:
+
+1. OVERALL VISUAL STYLE & PIPELINE
+- Exact medium/engine look (e.g., 2.5D layered cutout, 2D vector, cel-shaded 3D).
+- Aspect ratio, estimated resolution, overall aesthetic mood, and texture grain/noise level (%).
+- Strict "DO NOT USE" list (what would break this style).
+
+2. COLOUR PALETTE & LIGHTING BLUEPRINT
+- List each distinct scene mood (e.g., Night, Evening, Indoor, Day) in a table with:
+  - Ambient/Sky base Hex codes
+  - Key light colour (Hex), direction, and intensity (%)
+  - Rim/Edge light colour (Hex) and thickness (px)
+  - Practical light glow/bloom (Hex, radius in px, blend mode Screen/Add, opacity %)
+  - Shadow style (hard cel vs soft airbrush, multiply opacity %, shadow tint Hex)
+  - Radial Vignette strength (%) and feathering.
+
+3. REFERENCE CHARACTER DESIGN & ANATOMY LOCK
+- Proportions: Head-to-body ratio (e.g., 1:3.5 or 1:5), limb thickness, hand/finger simplification level.
+- Outlines/Linework: Stroke colour (Hex), line weight (px at 1080p), uniform vs tapered, inner vs outer line thickness.
+- Shading & Fills: Base fill style, shadow steps (e.g., 1-step soft gradient at 20% opacity), skin tone palette (Hex).
+- Clothing & Hair: Detail density (minimal folds vs detailed), colour saturation level.
+
+4. CUSTOM CHARACTER DEEP ANALYSIS & PNG KIT SPEC (RUN IF CUSTOM CHARACTER IS ATTACHED, OR DEFINE TEMPLATE FOR FUTURE CUSTOM CHARACTERS)
+- Identity Lock (Exact Numbers):
+  - Head-to-body ratio, face shape geometry, eye-to-head ratio (%), ear/nose/brow placement (%).
+  - Exact Hex palette: Skin base, skin shadow, hair base, hair highlight, sclera, iris/pupil, outfit primary/secondary, and unique identity marks (scars, glasses, bindi, accessories).
+  - Outline spec: Outer silhouette stroke (px + Hex) vs inner detail stroke (px + Hex).
+- Mandatory Modular PNG Cutout Parts List (No Code Re-Drawing):
+  - Exact file breakdown needed in `assets/characters/<char_name>/`:
+    - Body & Limbs: `torso.png`, `head_base.png`, `arm_back_upper.png`, `arm_back_lower.png`, `arm_front_upper.png`, `arm_front_lower.png`, `legs.png`.
+    - Eyes Kit: `eyes_neutral.png`, `eyes_blink_half.png`, `eyes_blink_closed.png`, `eyes_scared_wide.png`, `eyes_angry.png`, `eyes_looking_side.png` (plus pupil shift range in px).
+    - Eyebrows Kit: `brows_calm.png`, `brows_scared.png`, `brows_angry.png`, `brows_shocked.png` (exact tilt angles in degrees).
+    - Mouth Visemes Kit: `mouth_closed.png`, `mouth_slight.png`, `mouth_A_open.png`, `mouth_O_round.png`, `mouth_E_wide.png`, `mouth_scared_tense.png`.
+    - Hand & Prop Swaps: `hand_relaxed.png`, `hand_pointing.png`, `hand_gripping.png`, `hand_open_shock.png`.
+- Reference-Style Blending Lock (Anti-Sticker Rules):
+  - Exact ambient colour-tint overlay (Hex, blend mode Multiply, opacity %) so the custom PNG matches Night/Evening/Indoor lighting.
+  - Exact dynamic Rim Light shader/glow (Hex, thickness px, side) and outline adjustment needed to match the reference video's world.
+
+5. LIP-SYNC & SPEECH ANIMATION
+- Lip-sync style (e.g., 2-frame flap, 4–6 basic visemes, smooth morphing).
+- Mouth design: Outline thickness (px), interior/tongue/teeth colours (Hex), jaw movement (yes/no).
+- Sync timing: Snappy cut-frames vs interpolated, average mouth-shape hold duration (frames/ms), speaking energy/pacing.
+
+6. FACIAL EXPRESSIONS & MICRO-ANIMATION
+- Eyes: Size ratio, sclera/pupil style, highlight dots (yes/no), blink frequency (every X seconds) and blink duration (frames).
+- Eyebrows & Cheeks: How fear, anger, shock, or calm are drawn (curve angle, sweat drops, shadow shifts under eyes).
+- Expression transitions: Instant sprite pop/swap vs smooth tweening (duration in ms).
+
+7. BODY ANIMATION, RIGGING PIVOTS & Z-INDEX HIERARCHY
+- Effective animation FPS (e.g., 24fps smooth vs stepped 8–12fps on 2s/3s).
+- Movement type: Cutout puppet pivot joints, pose-to-pose swaps, or procedural bounce.
+- Exact Rigging Pivot Map (in % from top-left of each sprite): Neck base, shoulder, elbow, wrist, waist/hip, and max rotation limits (degrees) so limbs never detach.
+- Exact Z-Index Layer Order (back to front): e.g., BG -> Rim Glow -> Back Arm -> Legs -> Torso -> Front Arm -> Head -> Eyes/Brows -> Mouth -> FG Prop -> Vignette.
+- Easing curves (e.g., easeInOutCubic) and Idle motion (breathing scale %, subtle head bobbing amplitude px, cloth/hair sway).
+
+8. ENVIRONMENT, BACKGROUND & GROUNDING (CONTACT SHADOWS)
+- Layer breakdown: Exact separation of Background (BG), Midground (MG), and Foreground (FG) elements.
+- Depth of Field (DOF): Gaussian blur values (px) on BG and FG during Wide shots vs Close-ups.
+- Surface Textures: Wall/floor plaster, wood, cracks, or grunge overlay opacity (%) and colour patches.
+- Grounding & Contact Shadows: Floor shadow under feet/props (shape, Hex, blur radius px, opacity %, cast angle) + ambient occlusion near walls/furniture.
+
+9. CAMERA, FRAMING & TRANSITIONS
+- Framing ratios: Character height % of frame in Wide, Medium, and Close-up shots.
+- Camera motion: Ken Burns push-in/pull-out (e.g., scale 1.00 -> 1.06 over 4s), pan speed, camera shake (amplitude px + frequency).
+- Transitions & Cuts: Average shot length (seconds), cut types (hard cut, double-exposure crossfade duration in seconds, dip-to-black).
+
+10. FINAL COLOR GRADING, POST-FX & TYPOGRAPHY
+- Global grading: Saturation (%), contrast curve, black-level lift (pure #000000 vs lifted dark blue/grey), film grain (%), chromatic aberration (px).
+- Particles & Atmosphere: Dust specks, fog layers, moonlight/god rays (size px, opacity %, drift speed).
+- Typography & Title Cards: Font style, weight, fill Hex, stroke/glow, screen placement (%), entry/exit duration (ms).
+
+11. AUDIO-VISUAL SYNC & SOUND DESIGN BLUEPRINT
+- Ambience & BGM: Room tone/drone style, music swell beats, and exact silence gaps (seconds) before tension/scare reveals.
+- Visual-to-Audio Triggers: Exact frame sync cues (e.g., thunder = 2-frame white flash + 6px camera shake; door creak = slow pan).
+
+12. READY-TO-PASTE `SKILL.md` LOCK BLOCKS
+End with TWO clean, copy-paste-ready markdown blocks for my `SKILL.md`:
+- Block A: `## Target Reference Style Spec` (15–20 hard-number bullet rules covering lighting, DOF, camera, grading, and motion).
+- Block B: `## Custom Character Lock & Asset Registry` (exact folder paths, PNG sprite checklist, Hex palette, pivot points, Z-index order, and lighting-blend rules for the custom character).

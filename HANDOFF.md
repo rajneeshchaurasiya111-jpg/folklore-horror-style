@@ -106,3 +106,6 @@ Measured comparison ref vs demo done: see `DIFF_LOG.md` (D1-D12). Next: apply D1
 
 ## Update 2026-12-13 (2) — skills/ + QA gate
 Added `skills/` (BACKGROUND, LIGHTING, SHADOW, CHARACTER_STYLE, QA_GATE), `scripts/qa_check.py`, `references/style_ref2/`. User wants ref2 style: detailed layered backgrounds (10+ props), hard cel shadows, glow halo, DoF, AI-made character/bg assets (no drawing). Next: user generates master character + part sheets & room layers with AI tool (prompts in skills/CHARACTER_STYLE.md); then write ingest_sheet.py + layered-BG support in synctoon_lite; fix D1-D6 and re-render; run qa_check.
+
+## Update 2026-12-13 (3) — v2 demo (cuts/caption/audio)
+Full ref analysed (analyze_full.py). demo_teen_dastak.py v2: 9 shots, push-in ~1.9%/s, narrow caption chunks (split_caps); mix_audio.py retuned + master_audio.py (-14 LUFS, TP -2). out/teen_dastak_demo_v2.mp4 (not committed). OPEN: avg shot 2.2-2.4 vs 3.15; sub-100Hz heavy/thin highs; caption italic vs upright + hold time; real AI characters/backgrounds (skills/CHARACTER_STYLE.md); ingest_sheet.py; 14-shard workflow untested (TP changed to -2.0). User notes PDF in docs/, Gemini analysis prompt in prompts/.

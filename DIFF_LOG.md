@@ -38,3 +38,11 @@ Scripts: `scripts/analyze_common.py`, `scripts/analyze_stats.py`. Label: [M]=mea
 - D4 'warm hue' sirf ref1 (lantern/amber) par lagta hai. ref2 (family night, phone shots) blue-night hai: palette navy/blue + maroon/pink accents. Hue per-mood hona chahiye (skills/LIGHTING.md).
 - ref2 recording (24.4 s) [M]: 8 cuts (avg shot 2.7 s), between-cut motion 0.04, luma 36, std 29, vignette 0.36, sat 124. DEMO: 14 cuts (1.6 s), motion 0.30 -> D1/D2 confirm.
 - ref2 [V]: back-view OTS exists (man at TV), phone UI / lock-screen assets, glow halo on in-focus characters, DoF on others.
+
+## Correction after FULL reference (677 s, 1280x720) — 2026-12-13
+Earlier numbers came from a 26 s sample; full video changes them (scripts/analyze_full.py, scripts/qa_check.py):
+- D1 cuts: ref avg 3.15 s / median 2.83 (214 cuts). Demo v1 1.74 → v2 2.22 (9-10 shots). Better, still a bit fast (2.44 vs 2.6-4.0 gate). OPEN.
+- D2 motion: WRONG earlier. Same-unit (12 fps) between-cut motion ref 0.44 vs demo 0.42 → equal. No fix needed.
+- D3 push-in: WRONG earlier. Ref median 1.9 %/s; demo v2 1.93 %/s → matches.
+- D5 caption: ref width median 0.22 (p90 0.29), y 0.854-0.922. Demo v2: chunks width median 0.15 (p90 0.19), y 0.844-0.905 → narrow OK; top slightly high. Italic vs upright still open; ref chunks stay ~4 s, ours follow voice (0.8 s) — open.
+- D6 audio: ref -14.5 LUFS, TP -2.4, bands 13.5/52.9/19.4/14.2. Demo v2 mastered -14.3 LUFS, TP -1.9, bands 30.5/47.8/16.9/4.9 (v1 65/24/8.5/1.8). Sub-100 still high, >2k thin → OPEN (better SFX/air).

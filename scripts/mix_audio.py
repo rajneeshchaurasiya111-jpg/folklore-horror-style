@@ -14,7 +14,7 @@ TWIST_DROPS = [(10.95, 11.58), (22.35, 23.10)]       # BGM silence windows BEFOR
 def db(x): return 10 ** (x / 20.0)
 
 def load_voice(path, total):
-    flt = 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2.5,equalizer=f=250:t=q:w=1:g=-1.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,volume=1.0'
+    flt = 'highpass=f=90,equalizer=f=3000:t=q:w=1:g=3.5,equalizer=f=250:t=q:w=1:g=-1.0,treble=g=3:f=5500,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,volume=1.0'
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-af', flt, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     v = np.frombuffer(raw, np.float32).copy()
     out = np.zeros(int(total * SR), np.float32); n = min(len(v), len(out)); out[:n] = v[:n]
@@ -69,19 +69,19 @@ def main(voice_path, out_path, total):
     voice = load_voice(voice_path, total)
     env = smooth_env(voice); env = env / (np.percentile(env, 98) + 1e-9)
     duck = np.clip(env, 0, 1)
-    bgm = drone(total) * db(-15) * (1 - duck * (1 - db(-5)))            # -15 dB alone, ~-20 dB under voice
+    bgm = drone(total) * db(-24) * (1 - duck * (1 - db(-5)))            # -15 dB alone, ~-20 dB under voice
     t = np.arange(n) / SR
     for a, b in TWIST_DROPS:                                            # twist-drop mutes (30 ms ramps)
         g = np.clip(np.minimum((t - a) / 0.03, (b - t) / 0.03) * -1 + 1, 0, 1)
         g = np.where((t >= a) & (t <= b), 0.0, 1.0); g = np.convolve(g, np.ones(int(0.03 * SR)) / int(0.03 * SR), mode='same')
         bgm *= g
-    amb = wind(total) * db(-36)
+    amb = wind(total) * db(-34)
     mix = np.zeros((2, n), np.float32)
     for ch in (0, 1):
         mix[ch] += voice * db(-3) * 0.9 + bgm * (0.9 if ch == 0 else 1.0) + amb * (1.0 if ch == 0 else 0.85)
-    for at, g, pan in KNOCKS: place(mix, knock(g * db(-4)), at, pan)
+    for at, g, pan in KNOCKS: place(mix, knock(g * db(-7)), at, pan)
     # final boom under the last knock
-    tb = np.arange(int(1.4 * SR)) / SR; boom = (np.sin(2 * np.pi * 42 * tb) * np.exp(-tb / 0.45) * db(-8)).astype(np.float32)
+    tb = np.arange(int(1.4 * SR)) / SR; boom = (np.sin(2 * np.pi * 42 * tb) * np.exp(-tb / 0.45) * db(-14)).astype(np.float32)
     place(mix, boom, 23.0, 0.5)
     # fade tail
     fade = np.clip((total - t) / 0.6, 0, 1); mix *= fade

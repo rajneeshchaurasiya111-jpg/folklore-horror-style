@@ -68,28 +68,22 @@ def kishan_fists(tl, k0=0.0, k1=0.5):
 
 # ----------------------------------------------------------------------------- shot list
 # t0/t1 seconds, mood, bg, bg blur (DoF), cam zoom z0->z1 about focus f (frame fractions), chars (back-to-front by z)
-SHOTS = [
+SHOTS = [   # v2: cadence from full reference (214 cuts/677 s: avg 3.15 s, median 2.83 s, p10 1.5, p90 5.2); push-in ~1.9 %/s (ref median)
  dict(id='S1_OTS_dadi', t0=0.00, t1=2.75, bg='bg_aangan_dusk', blur=5, mood='dusk', cam=(1.04, 1.085, (0.62, 0.45)), chars=[
       dict(who='dadi', view='front', preset='MCU', x=0.64, speaker=True, z=1, brow='neutral', gaze=(-4, 0), tilt=-1.5),
       dict(who='kishan', view='back', preset='MCU', x=0.13, mul=1.15, z=2, blur=7, dim=0.78)]),
- dict(id='S2a_CU_dadi', t0=2.75, t1=5.20, bg='bg_aangan_dusk', blur=16, mood='dusk', cam=(1.03, 1.07, (0.5, 0.45)), chars=[
+ dict(id='S2a_CU_dadi', t0=2.75, t1=5.95, bg='bg_aangan_dusk', blur=16, mood='dusk', cam=(1.03, 1.09, (0.5, 0.45)), chars=[
       dict(who='dadi', view='front', preset='CU', x=0.50, speaker=True, z=1, brow='angry', tilt=1.5, gesture=('point_up',))]),
- dict(id='S2b_OTS_dadi_mirror', t0=5.20, t1=7.30, bg='bg_aangan_dusk', blur=5, mood='dusk', cam=(1.04, 1.09, (0.36, 0.45)), chars=[
+ dict(id='S2b_OTS_dadi_mirror', t0=5.95, t1=9.05, bg='bg_aangan_dusk', blur=5, mood='dusk', cam=(1.04, 1.10, (0.36, 0.45)), chars=[
       dict(who='dadi', view='front', preset='MCU', x=0.34, speaker=True, z=1, brow='angry', tilt=2.0, gesture=('point_down',), gaze=(5, 0)),
       dict(who='kishan', view='back', preset='MCU', x=0.87, mul=1.15, z=2, blur=7, dim=0.78, flip=True)]),
- dict(id='S3_ECU_dadi', t0=7.30, t1=9.05, bg='bg_aangan_dusk', blur=18, mood='dusk', cam=(1.03, 1.10, (0.5, 0.5)), chars=[
-      dict(who='dadi', view='front', preset='ECU', x=0.50, speaker=True, z=1, brow='angry', tilt=-1.0)]),
  dict(id='S4a_WIDE_night', t0=9.05, t1=10.95, bg='bg_room_night', blur=1.5, mood='night_room', cam=(1.03, 1.08, (0.55, 0.5)), chars=[
       dict(who='kishan', view='front', preset='WIDE', x=0.30, speaker=True, z=1, brow='worried', gaze=(8, 0), tilt=-2.0, ground=True)]),
  dict(id='S4b_INSERT_door_knocks', t0=10.95, t1=12.95, bg='bg_door_close', blur=1.0, mood='night_door', cam=(1.05, 1.12, (0.4, 0.5)), shake=[11.62, 11.98, 12.34], chars=[]),
- dict(id='S5_MCU_kishan', t0=12.95, t1=14.65, bg='bg_room_night', blur=15, mood='night_room', cam=(1.03, 1.08, (0.45, 0.45)), chars=[
+ dict(id='S5_MCU_kishan', t0=12.95, t1=16.40, bg='bg_room_night', blur=15, mood='night_room', cam=(1.03, 1.10, (0.45, 0.45)), chars=[
       dict(who='kishan', view='front', preset='MCU', x=0.40, speaker=True, z=1, brow='worried', gaze=(8, 1), tilt=-2.5, gesture=('fists',))]),
- dict(id='S6a_SIDE_kishan_peek', t0=14.65, t1=16.40, bg='bg_door_close', blur=15, mood='night_door', cam=(1.03, 1.08, (0.35, 0.5)), chars=[
-      dict(who='kishan', view='side', preset='CU', x=0.22, speaker=True, z=1, brow='neutral', gaze=(8, 0), tilt=3.5)]),
  dict(id='S6b_POV_crack', t0=16.40, t1=18.35, bg='POV', blur=0, mood='night_door', cam=(1.03, 1.10, (0.5, 0.5)), chars=[]),
- dict(id='S7_SIDE_kishan_shock', t0=18.35, t1=20.15, bg='bg_door_close', blur=15, mood='night_door', cam=(1.05, 1.10, (0.35, 0.5)), chars=[
-      dict(who='kishan', view='side', preset='CU', x=0.22, speaker=True, z=1, brow='scared', gaze=(8, 0), tilt=2.0, fear=(0.0, 1.0, 18.4, 19.2), eye_fixed='neutral')]),
- dict(id='S8_ECU_kishan_terror', t0=20.15, t1=23.30, bg='bg_room_night', blur=18, mood='night_door', cam=(1.03, 1.13, (0.5, 0.5)), shake=[23.0], flash=[23.0], chars=[
+ dict(id='S8_ECU_kishan_terror', t0=18.35, t1=23.30, bg='bg_room_night', blur=18, mood='night_door', cam=(1.03, 1.125, (0.5, 0.5)), shake=[23.0], flash=[23.0], chars=[
       dict(who='kishan', view='front', preset='ECU', x=0.50, speaker=True, z=1, brow='scared', gaze=(0, 2), tilt=0.0, fear=(0.0, 1.0, 20.2, 20.9), eye_fixed='wide_shock')]),
  dict(id='S9_black', t0=23.30, t1=24.40, bg='bg_door_close', blur=18, mood='night_door', cam=(1.13, 1.13, (0.5, 0.5)), black=True, chars=[]),
 ]
@@ -105,6 +99,27 @@ CAPS = [  # (start, end, text)  * = highlight keyword (peela)
  (18.40, 19.85, 'बाहर *कोई नहीं* था…'),
  (20.20, 23.00, 'क्योंकि दस्तक दरवाज़े के *अंदर से* आ रही थी।'),
 ]
+
+def split_caps(caps, max_chars=15):
+    """split long caption lines into short chunks (ref caption width median 0.22 / p90 0.29 of frame) timed by character count."""
+    out = []
+    for a, b, text in caps:
+        words, hl, toks = text.split(' '), False, []
+        for w in words:                       # per-word highlight flag (start state or contains '*')
+            toks.append((w.replace('*', ''), hl or '*' in w)); hl = hl ^ (w.count('*') % 2 == 1)
+        chunks, cur, curlen = [], [], 0
+        for w, h in toks:
+            L = len(w.replace('*', ''))
+            if cur and curlen + 1 + L > max_chars: chunks.append(cur); cur, curlen = [], 0
+            cur.append((w, h)); curlen += L + (1 if curlen else 0)
+        if cur: chunks.append(cur)
+        tot = sum(sum(len(w.replace('*', '')) + 1 for w, _ in c) for c in chunks); t = a
+        for c in chunks:
+            n = sum(len(w.replace('*', '')) + 1 for w, _ in c); d = (b - a) * n / tot
+            txt = ' '.join(('*' + w + '*') if h else w for w, h in c)
+            out.append((t, t + d, txt)); t += d
+    return out
+CAPS = split_caps(CAPS)
 
 # ----------------------------------------------------------------------------- cached resources
 _cache = {}
