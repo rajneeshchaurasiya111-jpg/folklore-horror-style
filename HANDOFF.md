@@ -99,3 +99,7 @@ audio/             voiceover / bgm (git mein bade files nahi)
 prototypes/        purane experiments (family-night-scene)
 out/               renders (git-ignored)
 ```
+
+
+## Update 2026-12-13 — DIFF_LOG
+Measured comparison ref vs demo done: see `DIFF_LOG.md` (D1-D12). Next: apply D1-D6 to demo script (cuts, motion, push speed, grade, caption, audio) and re-render; D7-D9 need real art + new presets; D5 ask user upright vs italic.

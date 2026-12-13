@@ -6,3 +6,4 @@
 - OTS mein peeche wala kirdaar BACK view, 1.15x, blur 6-8 px, dim 0.78, lighting ke BAAD blur.
 - Bhaari render chat mein nahi: `--all --procs 2` ya GitHub Actions 14-shard; chat mein sirf stills dekho.
 - Placeholder kirdaar sirf test ke liye (scripts/charkit.py); final video AI PNG parts se.
+- Demo cuts/motion must follow measured ref: ~4 s shots, push-in ~1%/s, near-still holds, vignette corner/center ~0.5, warm hue (see DIFF_LOG.md).
