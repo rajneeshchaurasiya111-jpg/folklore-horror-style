@@ -4,7 +4,8 @@ Is repo mein kuch bhi karne se pehle, is order mein padho:
 1. `HANDOFF.md`  — project kya hai, ab tak kya hua, kya decide ho chuka hai, kya baaki hai
 2. `SKILL.md`    — video banane ke strict rules (rig, lighting, lip-sync, camera, QA)
 3. `NEVER_REPEAT.md` — purani galtiyan jo dobara nahi karni
-4. `docs/Master_Character_Generation_Rigging_Guide_V4.pdf` — kirdaar ki images banane ki guide (user ke liye)
+4. `skills/README.md` (+ BACKGROUND, LIGHTING, SHADOW, CHARACTER_STYLE, QA_GATE) — detail/background/light/shadow rules; render ke baad `scripts/qa_check.py`
+5. `docs/Master_Character_Generation_Rigging_Guide_V4.pdf` — kirdaar ki images banane ki guide (user ke liye)
 
 Phir user ko 2-3 line mein batao ki tumne kya samjha (project, current status), aur **poochho ki ab kya karna hai**.
 User ke bataye bina koi kaam shuru mat karo.

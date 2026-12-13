@@ -103,3 +103,6 @@ out/               renders (git-ignored)
 
 ## Update 2026-12-13 — DIFF_LOG
 Measured comparison ref vs demo done: see `DIFF_LOG.md` (D1-D12). Next: apply D1-D6 to demo script (cuts, motion, push speed, grade, caption, audio) and re-render; D7-D9 need real art + new presets; D5 ask user upright vs italic.
+
+## Update 2026-12-13 (2) — skills/ + QA gate
+Added `skills/` (BACKGROUND, LIGHTING, SHADOW, CHARACTER_STYLE, QA_GATE), `scripts/qa_check.py`, `references/style_ref2/`. User wants ref2 style: detailed layered backgrounds (10+ props), hard cel shadows, glow halo, DoF, AI-made character/bg assets (no drawing). Next: user generates master character + part sheets & room layers with AI tool (prompts in skills/CHARACTER_STYLE.md); then write ingest_sheet.py + layered-BG support in synctoon_lite; fix D1-D6 and re-render; run qa_check.

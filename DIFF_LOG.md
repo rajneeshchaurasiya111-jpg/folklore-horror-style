@@ -33,3 +33,8 @@ Scripts: `scripts/analyze_common.py`, `scripts/analyze_stats.py`. Label: [M]=mea
 - D10 [V] Ref 2-shot (11-17 s) composes two characters side by side facing camera; our OTS rule differs. Keep OTS only for dialogue; allow 2-shot hold.
 - D11 [N] Lip-sync accuracy, exact animation timing of ref parts (ref is held stills, so likely none) — not measurable from video.
 - D12 [N] Whether ref head sizes match our fractions: eyeballed old man ~45%→65% of frame height; no skin-segmentation measure done.
+
+## Correction + ref2 (2026-12-13)
+- D4 'warm hue' sirf ref1 (lantern/amber) par lagta hai. ref2 (family night, phone shots) blue-night hai: palette navy/blue + maroon/pink accents. Hue per-mood hona chahiye (skills/LIGHTING.md).
+- ref2 recording (24.4 s) [M]: 8 cuts (avg shot 2.7 s), between-cut motion 0.04, luma 36, std 29, vignette 0.36, sat 124. DEMO: 14 cuts (1.6 s), motion 0.30 -> D1/D2 confirm.
+- ref2 [V]: back-view OTS exists (man at TV), phone UI / lock-screen assets, glow halo on in-focus characters, DoF on others.

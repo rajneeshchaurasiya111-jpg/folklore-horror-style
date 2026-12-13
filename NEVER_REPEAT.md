@@ -7,3 +7,4 @@
 - Bhaari render chat mein nahi: `--all --procs 2` ya GitHub Actions 14-shard; chat mein sirf stills dekho.
 - Placeholder kirdaar sirf test ke liye (scripts/charkit.py); final video AI PNG parts se.
 - Demo cuts/motion must follow measured ref: ~4 s shots, push-in ~1%/s, near-still holds, vignette corner/center ~0.5, warm hue (see DIFF_LOG.md).
+- Background: 10+ props, layered far/mid/fg, readable text props; shadows hard-edged + floor contact; hue per mood (not global yellow). Run scripts/qa_check.py before delivering.
