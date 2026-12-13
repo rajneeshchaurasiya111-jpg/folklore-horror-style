@@ -424,3 +424,45 @@ Devanagari `NotoSansDevanagari-Bold` (`assets/fonts/`), size `66`, **italic shea
 
 ### 7.8 Placeholder-kit exception
 `scripts/charkit.py` + `scripts/make_backgrounds.py` may draw **placeholder** parts/sets (same file names + grid, `metadata.json -> placeholder: true`) ONLY to test camera/cut/lip-sync/lighting. Final videos use AI-generated PNG parts (section 3). Swap = copy PNGs over the same paths; set `png_density` in `metadata.json` (placeholder = `2`, AI sheets at the 1024 grid = `1`).
+
+---
+
+## 8. Reference-Verified 2.5D Animation, Grounding & Literal Action Locks (V8.5 ADDITION)
+
+> Directly extracted from frame-by-frame analysis of the target 2.5D Indian folklore horror reference video (`1000004147.mp4`).
+
+### 8.1 2.5D Rendered Sets (Anti-Mismatch Background Lock)
+* **Medium**: Build layered 2.5D vector/cutout architectural sets (BG sky/far wall `0.85x` parallax, MG room/courtyard/furniture `1.00x`, FG occluders like jali/window bars `1.18x`) that match character line weight (`#2B1E18`, `2.0–2.5 px` outer / `1.2–1.5 px` inner) and flat + 1-step gradient shading.
+* **Surface Detail**: Matte plaster walls with `4–6%` monochrome noise, `12–18%` damp patches, `1.5 px` wall cracks, tiled floor grid lines (`10%`), and lived-in environmental props (clotheslines, matkas, swastik, wall clock, calendar, framed garlanded photo).
+* **DOF Blur**: Wide `0–2 px` BG blur; Medium/OTS `6–10 px` BG + `7 px` FG blurred listener; CU/ECU `14–18 px` BG blur.
+
+### 8.2 Strict Floor Grounding & Contact Shadows (Zero Floating)
+* Every standing, walking, sitting, or kneeling character in Wide/Medium shots MUST lock `feet_y` to the set's exact floor plane (`y = 0.84–0.94 * H`).
+* Render an elliptical contact shadow (`#0A0806`, `38%` opacity, `8 px` Gaussian blur, width `1.15x` foot stance) directly under the soles (Z-layer right above floor, below feet).
+* Dropped props (glass, ticket, cup) must animate downward to `floor_y`, impact the floor plane, and shatter/rest ON the floor with contact shadow — never mid-air.
+
+### 8.3 Character Anatomy, Side-Profile & Action Poses
+* **Proportions**: `1:4.2` head-to-body (adults), `1:3.6` (children); eyes at `52%` head height, nose `68%`, mouth `80%`, ears `48–66%`.
+* **Side-Profile Lock**: Side-view heads must have a true anatomical silhouette (forehead slope, brow ridge, nose bridge/tip, distinct upper/lower lip profile, defined chin/jawline, and cleanly seated hair crown with zero scalp gap).
+* **Mandatory Pose & Rig Limits** (`%` from top-left of sprite):
+  * `neck (50%, 90%) ±12°` | `shoulder (50%, 12%) -140°..+155°` | `elbow (50%, 10%) -135°..+15°` | `wrist (50%, 12%) ±45°` | `hip (50%, 8%) -95°..+45°` | `knee (50%, 10%) 0°..+115°`.
+  * **Sitting Pose**: Bent hip (`-85°..-95°`) + bent knee (`+85°..+95°`), hips resting ON the bench/bed surface, feet grounded ON floor.
+  * **Walk Cycle**: Stepped `12 fps` (on 2s) alternating leg stride + counter-swinging arms + subtle `±3 px` vertical bob, with held props (e.g., tea tray) parented to forearm/hand pivot.
+
+### 8.4 Literal Action Staging & Dynamic Camera Variety
+* **Show, Don't Tell**: Every physical action narrated in the script must be visually staged in sequence:
+  * Opening bag -> pulling out ticket -> close-up insert of ticket.
+  * Passing object -> macro hand-to-hand insert.
+  * Entering with tea -> walking stride carrying tray with steaming glass.
+  * Dropping glass -> low-angle floor-focused impact + radial shard & liquid spread on floor.
+  * Flipping ticket -> hand turning ticket over -> cut to back-side wet ink reveal.
+* **Camera Angles**: Mix POV peeking through jali/window bars, low-angle floor cameras, top-down desk/ground inserts, OTS 2-shots, subtle `2–4°` Dutch tilts on dread beats, and `1.00 -> 1.06` Ken Burns push-ins (`easeInOutSine`).
+
+### 8.5 Reference Lighting & Anti-Sticker Blend Table
+| Mood | Ambient Multiply | Rim Light (Post-Flip Screen) | Practical Glow | Vignette |
+| :--- | :--- | :--- | :--- | :--- |
+| **Night Courtyard** | `#0E1A33` @ `45%` | `#8FAAD8` (`2.5 px`) | Diya `#FF9D3B` (`48 px`, `55%`) | `45%` |
+| **Night Indoor / Torch** | `#0B1018` @ `52%` | `#F0C98A` (`2.0 px`) | Torch cone `#F5CFA0` (`90 px`, `34%`) | `55%` |
+| **Day Courtyard / Room** | `#3B2E22` @ `24%` | `#F2E4C6` (`1.5 px`) | Window `#FFF0D2` (`60 px`, `18%`) | `22%` |
+| **Rain Horror Climax** | `#0C1628` @ `55%` | `#9FB5D6` (`3.0 px`) | Lightning `#E8F0FF` (`75%` Add, 2f) | `60%` |
+| **Sunset Finale** | `#241418` @ `35%` | `#FFB36B` (`2.5 px`) | Fire `#FF7A24` (`110 px`, `65%`) | `30%` |

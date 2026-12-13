@@ -9,3 +9,8 @@
 - Demo cuts/motion must follow measured ref: ~4 s shots, push-in ~1%/s, near-still holds, vignette corner/center ~0.5, warm hue (see DIFF_LOG.md).
 - Background: 10+ props, layered far/mid/fg, readable text props; shadows hard-edged + floor contact; hue per mood (not global yellow). Run scripts/qa_check.py before delivering.
 - Measure on the FULL reference and in the SAME unit (fps/res) before calling something an error: 26 s sample + mixed fps gave wrong D2/D3.
+- Wide/Medium/Kitchen/Train shots mein pair kabhi hawa mein float nahi karne chahiye: har set ka exact `floor_y` lock karo + soles ke neeche elliptical contact shadow (`#0A0806`, 38% opacity, 8px blur) lagao.
+- Side-profile face kabhi flat-pill shape mat banao: anatomical forehead slope, brow ridge, nose bridge/tip, upper/lower lip curve, chin, aur bina gap ke baitha hua hair crown zaroori hai.
+- Painterly AI backgrounds mat lagao jo 2D cutout characters se clash karein: reference style ke 2.5D vector/layered rendered architectural sets (plaster cracks, tiled floor, doors, hanging props) use karo.
+- Script mein jo physical action bola jaaye use screen par literally animate karo (walking with tray, sitting on bench, bag kholkar ticket nikalna, haath mein parchi dabana, gilas ka zameen par girkar tootna, parchi palatkar agle cut mein reveal).
+- Sirf flat eye-level static camera mat rakho: POV jali/window peek, low-angle floor shots, top-down macro inserts, 2–4° Dutch tilt, aur 1.00->1.06 Ken Burns push-in mix karo.
