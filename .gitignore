@@ -2,6 +2,7 @@ node_modules/
 out/*
 !out/.gitkeep
 *.mp4
+!references/*.mp4
 *.mov
 __pycache__/
 .DS_Store
