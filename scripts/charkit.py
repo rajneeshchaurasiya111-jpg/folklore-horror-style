@@ -15,6 +15,15 @@ OUT = '#1E1714'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'core', 'images', 'characters')
 
 # --------------------------------------------------------------------------- svg helpers
+def shade(hexc, k):
+    r, g, b = (int(hexc[i:i+2], 16) for i in (1, 3, 5))
+    f = (lambda v: max(0, min(255, int(v * (1 + k))))) if k < 0 else (lambda v: max(0, min(255, int(v + (255 - v) * k))))
+    return '#%02x%02x%02x' % (f(r), f(g), f(b))
+
+def skin_defs(sk):
+    return (f'<defs><radialGradient id="skg" cx="0.5" cy="0.42" r="0.62"><stop offset="0" stop-color="{shade(sk,0.07)}"/>'
+            f'<stop offset="0.7" stop-color="{sk}"/><stop offset="1" stop-color="{shade(sk,-0.13)}"/></radialGradient></defs>')
+
 def svg_doc(w, h, body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w*SS}" height="{h*SS}">{body}</svg>')
 
@@ -82,10 +91,16 @@ def head_front(s):
     # ears
     for sx in (-1, 1):
         parts.append(E(cx + sx * hw, EYE_Y + 22, 22, 42, sk))
-    parts.append(P(face_path(cx, t, b, hw, cw), fill=sk))
+    parts.append(skin_defs(sk))
+    parts.append(P(face_path(cx, t, b, hw, cw), fill='url(#skg)'))
+    for sx in (-1, 1):                                   # soft cheek blush (symmetric = flat-lit safe)
+        parts.append(E(cx + sx * 104, EYE_Y + 96, 38, 22, '#D2705A', stroke=None, rot=0).replace('/>', ' opacity="0.30"/>'))
+        parts.append(E(cx + sx * hw, EYE_Y + 22, 11, 26, shade(sk, -0.18), stroke=None))      # inner ear
+    parts.append(P(f'M{cx-hw*0.78},{b-70} Q{cx},{b+10} {cx+hw*0.78},{b-70} Q{cx},{b-26} {cx-hw*0.78},{b-70} Z', fill=shade(sk, -0.16), stroke=None, extra='opacity="0.45"'))  # jaw shade
     # nose (thin, flat-lit)
     parts.append(P(f'M{cx+8},{EYE_Y+34} Q{cx+22},{EYE_Y+88} {cx-6},{EYE_Y+98}', sw=2))
     parts.append(P(f'M{cx-26},{EYE_Y+100} Q{cx-6},{EYE_Y+112} {cx+14},{EYE_Y+100}', sw=2))
+    parts.append(E(cx + 2, EYE_Y + 104, 26, 9, shade(sk, -0.22), stroke=None).replace('/>', ' opacity="0.45"/>'))
     # resting closed lip
     parts.append(P(f'M{cx-44},{MOUTH_Y} Q{cx},{MOUTH_Y+12} {cx+44},{MOUTH_Y}', sw=4.5, stroke='#3A1D18'))
     if s['old']:
@@ -100,11 +115,18 @@ def head_front(s):
         for sx in (-1, 1):
             parts.append(P(f'M{cx+sx*100},{EYE_Y+22} q{sx*16},12 {sx*4},30', stroke='#8A5A3F', sw=1.4, extra='opacity="0.7"'))
             parts.append(P(f'M{cx+sx*70},{MOUTH_Y-24} q{sx*14},18 {sx*2},40', stroke='#8A5A3F', sw=1.4, extra='opacity="0.6"'))
+            jx = cx + sx * (hw + 2)           # gold jhumka
+            parts.append(P(f'M{jx-12},{EYE_Y+70} Q{jx},{EYE_Y+54} {jx+12},{EYE_Y+70} L{jx+16},{EYE_Y+104} Q{jx},{EYE_Y+114} {jx-16},{EYE_Y+104} Z', fill='#D9A93C', sw=2))
+            for q in (-10, 0, 10): parts.append(f'<circle cx="{jx+q}" cy="{EYE_Y+112}" r="3.4" fill="#E9C45A" stroke="{OUT}" stroke-width="1"/>')
+        parts.append(f'<circle cx="{cx-26}" cy="{EYE_Y+100}" r="8" fill="none" stroke="#D9A93C" stroke-width="3.4"/>')   # nath
     else:
         yt = t + h * .36
         parts.append(P(f'M{cx-hw-4},{yt} C{cx-hw-14},{t-10} {cx-hw*.6},{t-44} {cx+10},{t-42} C{cx+hw*.7},{t-44} {cx+hw+16},{t-10} {cx+hw+4},{yt} '
                        f'L{cx+hw-10},{yt-10} C{cx+hw-30},{t+h*.12} {cx+30},{t+h*.09} {cx-20},{t+h*.12} C{cx-hw*.6},{t+h*.15} {cx-hw+14},{t+h*.2} {cx-hw+10},{yt-6} Z',
                        fill=s['hair']))
+        parts.append(P(f'M{cx-hw*.55},{t+h*.08} Q{cx-hw*.1},{t-14} {cx+hw*.4},{t+h*.05}', stroke='#4A3A33', sw=9, extra='opacity="0.55"'))    # hair shine
+        parts.append(P(f'M{cx-30},{t+h*.12} Q{cx-10},{t+h*.2} {cx-40},{t+h*.27}', stroke='#0C0908', sw=3, extra='opacity="0.7"'))              # parting
+        parts.append(E(cx, t + h * .34, 150, 14, shade(sk, -0.22), stroke=None).replace('/>', ' opacity="0.35"/>'))                              # hair-cast shadow on forehead
     return ''.join(parts)
 
 # --------------------------------------------------------------------------- face layers
@@ -114,8 +136,8 @@ def eye_blank(s, side):
 
 def eye_ball(s, side):
     ex = EX[side]
-    return (E(ex, EYE_Y, 18, 18, s['iris'], stroke=None) + E(ex, EYE_Y, 9, 9, '#0E0A08', stroke=None) +
-            E(ex + 6, EYE_Y - 7, 2.4, 2.4, '#F5F2EB', stroke=None))
+    return (E(ex, EYE_Y, 23, 23, shade(s['iris'], -0.35), stroke=None) + E(ex, EYE_Y + 2, 19, 19, s['iris'], stroke=None) +
+            E(ex, EYE_Y, 11, 11, '#0E0A08', stroke=None) + E(ex + 8, EYE_Y - 9, 4.6, 4.6, '#F5F2EB', stroke=None) + E(ex - 7, EYE_Y + 8, 2.2, 2.2, '#F5F2EB', stroke=None))
 
 def eyelid(s, side, kind):
     ex = EX[side]; ey = EYE_Y; ry = s['eye_ry']
@@ -127,7 +149,8 @@ def eyelid(s, side, kind):
     d = f'M{x0},{ey-90} L{x1},{ey-90} L{x1},{ends} Q{ex},{yc} {x0},{ends} Z'
     out = f'<path d="{d}" fill="{s["skin"]}"/>'
     edge = f'M{x1},{ends} Q{ex},{yc} {x0},{ends}'
-    out += P(edge, stroke=OUT, sw=3 if kind == 'closed_blink' else 2.4)
+    out += P(edge, stroke='#14100E', sw=4.2 if kind == 'closed_blink' else 6.0)
+    if kind in ('neutral', 'half_suspicious', 'wide_shock'): out += P(f'M{x1},{ends} l12,-9', stroke='#14100E', sw=4.4)   # lash flick
     if kind in ('neutral', 'wide_shock'):
         out += P(f'M{x0+6},{ey-ry-12 if kind=="neutral" else ey-ry-30} Q{ex},{ey-ry-26 if kind=="neutral" else ey-ry-46} {x1-6},{ey-ry-12 if kind=="neutral" else ey-ry-30}',
                  stroke='#7A5238', sw=1.4, extra='opacity="0.6"')
@@ -137,7 +160,7 @@ def brow(s, side, kind):
     ex = EX[side]; sgn = -1 if side == 0 else 1        # outward direction
     ix, ox = ex - sgn * 40, ex + sgn * 48
     iy, oy = {'neutral': (594, 600), 'worried': (572, 606), 'scared': (560, 576), 'angry': (612, 586)}[kind]
-    th = 9 if not s['old'] else 6
+    th = 12 if not s['old'] else 7
     col = s['hair'] if not s['old'] else '#9A98A6'
     d = f'M{ix},{iy-th} Q{(ix+ox)/2},{min(iy,oy)-th-8} {ox},{oy-2} Q{(ix+ox)/2},{min(iy,oy)-8} {ix},{iy+th} Z'
     return f'<path d="{d}" fill="{col}"/>'
@@ -181,6 +204,11 @@ def torso(s):
         body += P('M470,606 L470,642 Q512,656 554,642 L554,606', fill=c2, sw=2)
         body += L(512, 654, 512, 1010, sw=1.5)
         for y in (700, 790, 880): body += f'<circle cx="512" cy="{y}" r="5.5" fill="#E8DFC9" stroke="{OUT}" stroke-width="1.2"/>'
+        body += f'<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>'
+        body += P('M330,682 C330,640 380,620 470,606 L554,606 C644,620 694,640 694,682 L706,1020 L724,1440 L300,1440 L318,1020 Z', fill='url(#tg)', stroke=None)
+        for yy in range(720, 1420, 52):
+            for xx in range(340 + (yy // 52 % 2) * 26, 700, 52):
+                body += f'<circle cx="{xx}" cy="{yy}" r="4" fill="{shade(c, 0.28)}" opacity="0.65"/>'
         body += P('M366,1000 Q420,1030 470,1008', sw=1.3, stroke='#2E3A2A', extra='opacity="0.5"')
         body += P('M560,1190 Q610,1230 660,1196', sw=1.3, stroke='#2E3A2A', extra='opacity="0.5"')
         body += f'<rect x="388" y="880" width="74" height="58" rx="6" fill="{c2}" stroke="{OUT}" stroke-width="1.5"/>'   # pocket

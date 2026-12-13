@@ -120,4 +120,8 @@ def bg_pov_crack():
     img.save(os.path.join(OUT, 'yard_full.png'))   # (full yard, used for parallax drift inside the slit)
 
 if __name__ == '__main__':
-    bg_aangan(); bg_room_night(); bg_door_close(); bg_pov_crack(); print('backgrounds done')
+    bg_door_close(); bg_pov_crack()          # door close-up + POV (old code)
+    import bg_detail, numpy as np                # detail-rich sets (skills/BACKGROUND.md, STYLE_JHAADU.md)
+    Image.fromarray(bg_detail.bg_aangan2().astype(np.uint8)).save(os.path.join(OUT, 'bg_aangan_dusk.png'))
+    Image.fromarray(bg_detail.bg_room_night2().astype(np.uint8)).save(os.path.join(OUT, 'bg_room_night.png'))
+    print('backgrounds done')
